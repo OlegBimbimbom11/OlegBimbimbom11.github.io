@@ -1,4 +1,4 @@
-import { createClient } from "https://jsdelivr.net";
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
 
 const SUPABASE_URL = "https://unouraogdkxhsmiwmtsd.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_L2Lx3cQtzsmtSLSOMvJKtQ_zF2JbJSM";
@@ -31,14 +31,14 @@ document.getElementById("btn-login").onclick = async () => {
 document.getElementById("btn-github").onclick = async () => {
   await supabase.auth.signInWithOAuth({
     provider: "github",
-    options: { redirectTo: "https://github.io" }
+    options: { redirectTo: "https://Olegbimbimbom11.github.io/" }
   });
 };
 
 document.getElementById("btn-google").onclick = async () => {
   await supabase.auth.signInWithOAuth({
     provider: "google",
-    options: { redirectTo: "https://github.io" }
+    options: { redirectTo: "https://Olegbimbimbom11.github.io/" }
   });
 };
 
