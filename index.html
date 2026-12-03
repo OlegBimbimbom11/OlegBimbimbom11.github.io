@@ -1,2 +1,54 @@
-<h1>Привет</h1>
-<script type="module" src="./firebase.js"></script>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Мой проект на Supabase</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 15px; }
+    .box { border: 1px solid #ddd; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+    input, button { display: block; width: 100%; margin: 10px 0; padding: 10px; box-sizing: border-box; }
+    button { cursor: pointer; background: #3ecf8e; border: none; color: #000; font-weight: bold; border-radius: 4px; }
+    button.oauth { background: #24292e; color: #fff; }
+    button.google { background: #4285f4; color: #fff; }
+    button.logout { background: #ff4d4f; color: #fff; }
+    .hidden { display: none; }
+    li { padding: 8px 0; border-bottom: 1px solid #eee; }
+  </style>
+</head>
+<body>
+
+  <!-- Блок авторизации (виден, пока пользователь не вошёл) -->
+  <div id="auth-section" class="box">
+    <h2>Вход / Регистрация</h2>
+    <input type="email" id="email" placeholder="Введите Email">
+    <input type="password" id="password" placeholder="Введите пароль (минимум 6 символов)">
+    <button id="btn-login">Войти по Email</button>
+    <button id="btn-signup" style="background: #e2e8f0;">Зарегистрироваться по Email</button>
+    <hr>
+    <button id="btn-github" class="oauth">Войти через GitHub</button>
+    <button id="btn-google" class="google">Войти через Google</button>
+  </div>
+
+  <!-- Блок приложения (виден только после успешного входа) -->
+  <div id="app-section" class="hidden">
+    <div class="box">
+      <p>Вы вошли как: <strong id="user-email"></strong></p>
+      <button id="btn-logout" class="logout">Выйти</button>
+    </div>
+
+    <div class="box">
+      <h3>Добавить запись в базу</h3>
+      <input type="text" id="item-title" placeholder="Название (например, игра или книга)">
+      <input type="text" id="item-desc" placeholder="Описание или автор">
+      <button id="btn-add">Добавить в список</button>
+    </div>
+
+    <div class="box">
+      <h3>Список данных из БД</h3>
+      <ul id="items-list"></ul>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
